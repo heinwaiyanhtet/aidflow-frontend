@@ -1,5 +1,5 @@
 import React from 'react'
-import DashboardTable from '../components/DashboardOverview';
+import DashboardTable from '../components/DashboardTable';
 
 
 const DashboardPage = () => {
@@ -8,7 +8,6 @@ const DashboardPage = () => {
        
 
           <DashboardTable />
-          {/* <h1>Hello</h1> */}
           
     </section>
 

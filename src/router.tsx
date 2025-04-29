@@ -5,7 +5,6 @@ import dashboardRoute from "./routes/dashboard";
 const router = createBrowserRouter([
   {
     path: "/",
-    // errorElement: <NotFoundPage />,
     children: [
       ...dashboardRoute,
     ],

@@ -5,7 +5,7 @@ import {
 import { Button } from "@heroui/button";
 import DashboardTable from "./DashboardTable";
 
-const PostsOverview = () => {
+const DashboardOverview = () => {
 
     
 
@@ -21,22 +21,13 @@ const PostsOverview = () => {
       </div>
 
       <div className="flex justify-between mb-5 ">
-       {/*  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 ">
-          <div className="md:col-span-2 relative rounded-l-full">
-        
-
-            <SearchInput search={search} placeholder="Post" onSearch={handleSearch} />
-              
-          </div>
-        </div> */}
-
-
+      
 
 
         <div className="flex justify-center items-center gap-4 mr-2 ">
        
            <div className="justify-self-end flex items-center gap-4 "> 
-            <Button onPress={() => navigate("create-post")} className="bg-gray-800 text-zinc-50" >
+            <Button className="bg-gray-800 text-zinc-50" >
               <HiMiniPlus className="size-5" />
                   Add Post
             </Button>
@@ -60,20 +51,6 @@ const PostsOverview = () => {
 
      
 
-      {/* <div className=" mt-8 grid w-full place-items-end">
-      <Pagination
-          showControls
-          classNames={{
-            cursor: "bg-foreground text-background",
-          }}
-          color="default" */}
-           {/* isDisabled={hasSearchFilter}
-           page={page}
-           total={totalPages}
-           onChange={handlePageChange} */}
-        {/* /> */}
-
-      {/* </div> */}
 
 
 
@@ -82,4 +59,4 @@ const PostsOverview = () => {
   );
 };
 
-export default PostsOverview;
+export default DashboardOverview;

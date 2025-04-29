@@ -1,5 +1,5 @@
+import AddRecordPage from "@/features/Dashboard/pages/AddRecordPage";
 import DashboardPage from "../features/Dashboard/pages/DashboardPage";
-import AddRecordPage from "../features/Dashboard/pages/AddRecordPage";
 
 
 const dashboardRoute = [

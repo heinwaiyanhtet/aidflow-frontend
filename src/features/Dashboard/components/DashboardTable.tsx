@@ -1,7 +1,7 @@
 import {Table, TableHeader, TableColumn, TableBody, TableRow, TableCell} from "@heroui/react";
 
 
-const DashboardTable = ({ posts, loading, refetch, handleSort, page, limit }) => {
+const DashboardTable = () => {
 
   return (
 
