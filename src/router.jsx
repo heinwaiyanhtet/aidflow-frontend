@@ -1,15 +1,13 @@
 import { createBrowserRouter } from "react-router-dom";
-
+// import NotFoundPage from "./components/NotFoundPage";
+import dashboardRoute from "./routes/dashboard"; 
 
 const router = createBrowserRouter([
   {
     path: "/",
-    errorElement: <NotFoundPage />,
+    // errorElement: <NotFoundPage />,
     children: [
-      {
-        index: true,
-        element: <LoginPage />,
-      },
+      ...dashboardRoute,
     ],
   },
 ]);
