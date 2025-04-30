@@ -19,9 +19,9 @@ const DashboardTable = () => {
     return <p className="text-center text-red-500 mt-4">Error: {error}</p>;
   }
 
-  const totalQuantity = distributions.reduce((sum, item) => sum + item.quantity, 0);
+  // const totalQuantity = distributions.reduce((sum, item) => sum + item.quantity, 0);
 
-  const uniqueTownships = new Set(distributions.map((item) => item.township));
+  // const uniqueTownships = new Set(distributions.map((item) => item.township));
 
   return (
     <div>
