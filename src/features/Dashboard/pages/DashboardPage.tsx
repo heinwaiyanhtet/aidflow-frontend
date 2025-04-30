@@ -1,11 +1,10 @@
-import React from "react";
 import { useNavigate } from "react-router-dom";
 import DashboardTable from "../components/DashboardTable";
 import { Button } from "@heroui/button";
 
 const DashboardPage = () => {
   const navigate = useNavigate();
-  
+
   const handleAddRecord = () => {
     navigate("/dashboard/create-record");
   };
@@ -21,7 +20,6 @@ const DashboardPage = () => {
 
       </div>
 
-      {/* Table Section */}
       <DashboardTable />
     </section>
   );

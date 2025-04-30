@@ -3,7 +3,6 @@ import { Form, Input, Button } from "@heroui/react";
 
 export default function AddRecordPage() {
   const [submitted] = React.useState(null);
-  // const [errors, setErrors] = React.useState({});
 
   return (
     <div className="flex items-center justify-center min-h-screen bg-gray-50 p-4">
