@@ -6,10 +6,7 @@ import DashboardTable from "./DashboardTable";
 
 const DashboardOverview = () => {
 
-    
-
-
- 
+  
   return (
     <div>
 
@@ -36,24 +33,8 @@ const DashboardOverview = () => {
       </div>
 
       
-      <DashboardTable 
+      <DashboardTable/>
 
-          // handleSort={handleSort}
-          // refetch={refetch} 
-          // loading={loading} 
-          // page={page}
-          // limit={limit}  
-          // error={error}
-          // posts={posts}  
-
-      />
-
-     
-
-
-
-
-      
     </div>
   );
 };
