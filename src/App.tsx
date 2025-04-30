@@ -1,3 +1,4 @@
+import { div } from "framer-motion/client"
 import { Outlet } from "react-router-dom"
 
 function App() {
@@ -5,7 +6,12 @@ function App() {
 
   return (
   
-    <Outlet />
+
+    <div>
+
+        <Outlet />
+
+    </div>
     
   )
 }
