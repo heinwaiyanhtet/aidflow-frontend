@@ -1,9 +1,11 @@
+import { Outlet } from "react-router-dom"
+
 function App() {
 
 
   return (
   
-     <div>Hello , I am Hein Wai Yan Htet</div>
+    <Outlet />
     
   )
 }
