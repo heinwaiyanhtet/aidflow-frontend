@@ -138,9 +138,12 @@ export default function AddRecordPage() {
                        hover:file:bg-blue-100"
           />
           {uploading && <p className="text-sm text-blue-600 mt-2">Uploading...</p>}
-          {importSuccess && (
+
+          {
+          importSuccess && (
             <p className="text-sm text-green-600 mt-2">✅ Successfully imported {importSuccess} records.</p>
           )}
+
           {importError && (
             <p className="text-sm text-red-600 mt-2">❌ {importError}</p>
           )}

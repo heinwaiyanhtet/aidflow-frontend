@@ -1,6 +1,5 @@
 import { useNavigate } from "react-router-dom";
 import { useState, useMemo } from "react";
-import DashboardTable from "../components/DashboardTable";
 import DashboardChart from "../components/DashboardChart";
 import useDistributions from "../hooks/useDistributions";
 import {
