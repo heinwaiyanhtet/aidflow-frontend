@@ -4,7 +4,8 @@ import { Button, DatePicker, Form, Input } from "@heroui/react";
 import { useNavigate } from "react-router-dom"; // Import navigation
 
 export default function AddRecordPage() {
-  const navigate = useNavigate(); // Initialize navigation
+
+  const navigate = useNavigate(); 
   const { createDistribution, loading, success, error } = useCreateDistribution();
 
   const [formData, setFormData] = React.useState({
@@ -40,14 +41,18 @@ export default function AddRecordPage() {
     setSubmitted(null);
   };
 
-  // Redirect on success
+
   useEffect(() => {
     if (success) {
-      const timeout = setTimeout(() => {
-        navigate("/dashboard"); // Update to your target route
-      }, 1500); // Delay so user sees success message
+      
+          const timeout = setTimeout(() => {
 
-      return () => clearTimeout(timeout);
+              navigate("/dashboard"); 
+
+          }, 1500); 
+
+          return () => clearTimeout(timeout);
+
     }
   }, [success, navigate]);
 
