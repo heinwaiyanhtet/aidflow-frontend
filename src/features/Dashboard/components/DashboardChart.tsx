@@ -46,10 +46,21 @@ const DashboardChart: React.FC<DashboardChartProps> = ({
 }) => {
   // Grouping Logic (dynamic)
   const groupedTotals = distributions.reduce((acc: Record<string, number>, curr) => {
-    const key = curr[groupBy];
+    let key = curr[groupBy];
+  
+    // Format the key if grouping by date
+    if (groupBy === "date") {
+      key = new Date(key).toLocaleDateString("en-GB", {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+      }); 
+    }
+  
     acc[key] = (acc[key] || 0) + curr.quantity;
     return acc;
   }, {});
+  
 
   const labels = Object.keys(groupedTotals);
   const dataValues = Object.values(groupedTotals);
