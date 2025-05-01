@@ -11,6 +11,7 @@ import {
   DropdownItem,
   Selection,
 } from "@heroui/react";
+import { FaChevronDown } from "react-icons/fa";
 
 type ChartType = "bar" | "line" | "pie";
 type GroupBy = "township" | "aidType" | "date";
@@ -47,6 +48,7 @@ const DashboardPage = () => {
             <DropdownTrigger>
               <Button className="capitalize" variant="bordered">
                 {chartType}
+                <FaChevronDown />
               </Button>
             </DropdownTrigger>
             <DropdownMenu
@@ -70,6 +72,7 @@ const DashboardPage = () => {
             <DropdownTrigger>
               <Button className="capitalize" variant="bordered">
                 {groupBy}
+                <FaChevronDown />
               </Button>
             </DropdownTrigger>
             <DropdownMenu
