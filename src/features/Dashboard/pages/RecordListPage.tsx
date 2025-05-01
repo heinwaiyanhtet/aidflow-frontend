@@ -18,7 +18,7 @@ const RecordList = () => {
 
   return (
     
-    <section className="min-h-screen bg-gray-50 px-4 py-10 mb-6">
+    <section className="ml-64  min-h-screen bg-gray-50 px-4 py-10 mb-6">
 
       <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <h1 className="text-2xl font-bold text-gray-800">📋 Impact Dashboard</h1>

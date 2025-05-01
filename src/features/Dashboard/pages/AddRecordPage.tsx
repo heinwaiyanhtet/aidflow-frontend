@@ -125,7 +125,7 @@ export default function AddRecordPage() {
 
         {/* Bulk Excel Upload Section */}
         <div>
-          <h2 className="text-xl font-semibold mb-4">➤ Import Multiple Records</h2>
+          <h2 className="text-xl font-semibold mb-4">➤ Import Excel file ( multiple record )</h2>
           <input
             type="file"
             accept=".xlsx, .xls"
