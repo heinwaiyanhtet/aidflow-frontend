@@ -30,34 +30,35 @@ interface Distribution {
   township: string;
   aidType: string;
   quantity: number;
-  date: string;
+  date: string; // assume format like "2025-05-01"
 }
 
 interface DashboardChartProps {
   distributions: Distribution[];
   chartType: "bar" | "line" | "pie";
+  groupBy: "township" | "aidType" | "date";
 }
 
 const DashboardChart: React.FC<DashboardChartProps> = ({
   distributions,
   chartType,
+  groupBy,
 }) => {
-  const townshipTotals = distributions.reduce(
-    (acc: Record<string, number>, curr) => {
-      acc[curr.township] = (acc[curr.township] || 0) + curr.quantity;
-      return acc;
-    },
-    {}
-  );
+  // Grouping Logic (dynamic)
+  const groupedTotals = distributions.reduce((acc: Record<string, number>, curr) => {
+    const key = curr[groupBy];
+    acc[key] = (acc[key] || 0) + curr.quantity;
+    return acc;
+  }, {});
 
-  const labels = Object.keys(townshipTotals);
-  const dataValues = Object.values(townshipTotals);
+  const labels = Object.keys(groupedTotals);
+  const dataValues = Object.values(groupedTotals);
 
   const chartData = {
     labels,
     datasets: [
       {
-        label: "Total Quantity by Township",
+        label: `Total Quantity by ${groupBy.charAt(0).toUpperCase() + groupBy.slice(1)}`,
         data: dataValues,
         backgroundColor: [
           "rgba(54, 162, 235, 0.6)",
@@ -80,14 +81,14 @@ const DashboardChart: React.FC<DashboardChartProps> = ({
       legend: { position: "top" as const },
       title: {
         display: true,
-        text: "Aid Distribution Overview",
+        text: `Aid Distribution Overview (Grouped by ${groupBy})`,
       },
     },
   };
 
   return (
     <div className="mt-8 bg-white p-4 rounded shadow-md">
-      <h2 className="text-lg font-semibold mb-4">📊 Aid Distribution by Township</h2>
+      <h2 className="text-lg font-semibold mb-4">📊 Distribution by {groupBy}</h2>
       {chartType === "bar" && <Bar data={chartData} options={options} />}
       {chartType === "line" && <Line data={chartData} options={options} />}
       {chartType === "pie" && <Pie data={chartData} options={options} />}

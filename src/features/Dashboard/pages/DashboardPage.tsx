@@ -12,24 +12,18 @@ import {
   Selection,
 } from "@heroui/react";
 
-const chartTypeMap: Record<ChartType, string> = {
-  bar: "Bar",
-  line: "Line",
-  pie: "Pie",
-};
-
 type ChartType = "bar" | "line" | "pie";
+type GroupBy = "township" | "aidType" | "date";
 
 const DashboardPage = () => {
   const navigate = useNavigate();
   const { distributions } = useDistributions();
 
   const [selectedChartKey, setSelectedChartKey] = useState<Selection>(new Set(["bar"]));
+  const [selectedGroupKey, setSelectedGroupKey] = useState<Selection>(new Set(["township"]));
 
-  const chartType = useMemo(() => {
-    const selected = Array.from(selectedChartKey)[0];
-    return (selected || "bar") as ChartType;
-  }, [selectedChartKey]);
+  const chartType = useMemo(() => Array.from(selectedChartKey)[0] as ChartType, [selectedChartKey]);
+  const groupBy = useMemo(() => Array.from(selectedGroupKey)[0] as GroupBy, [selectedGroupKey]);
 
   const handleAddRecord = () => {
     navigate("/dashboard/create-record");
@@ -37,6 +31,7 @@ const DashboardPage = () => {
 
   return (
     <section className="min-h-screen bg-gray-50 px-4 py-10 mb-6">
+
       <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <h1 className="text-2xl font-bold text-gray-800">📋 Impact Dashboard</h1>
         <Button color="primary" onClick={handleAddRecord}>
@@ -44,31 +39,57 @@ const DashboardPage = () => {
         </Button>
       </div>
 
-      <div className="max-w-5xl mx-auto mt-6 flex justify-end items-center gap-2">
-        <label className="text-sm font-medium text-gray-700">Choose Chart Type:</label>
-        <Dropdown>
-          <DropdownTrigger>
-            <Button className="capitalize" variant="bordered">
-              {chartTypeMap[chartType]}
-            </Button>
-          </DropdownTrigger>
-          <DropdownMenu
-            disallowEmptySelection
-            aria-label="Chart Type Selector"
-            selectedKeys={selectedChartKey}
-            selectionMode="single"
-            variant="flat"
-            onSelectionChange={setSelectedChartKey}
-          >
-            <DropdownItem key="bar">Bar</DropdownItem>
-            <DropdownItem key="line">Line</DropdownItem>
-            <DropdownItem key="pie">Pie</DropdownItem>
-          </DropdownMenu>
-        </Dropdown>
+      <div className="max-w-5xl mx-auto mt-6 flex flex-wrap justify-end items-center gap-4">
+
+        <div className="flex items-center gap-2">
+          <label className="text-sm font-medium text-gray-700">Chart:</label>
+          <Dropdown>
+            <DropdownTrigger>
+              <Button className="capitalize" variant="bordered">
+                {chartType}
+              </Button>
+            </DropdownTrigger>
+            <DropdownMenu
+              disallowEmptySelection
+              aria-label="Chart Type"
+              selectedKeys={selectedChartKey}
+              selectionMode="single"
+              variant="flat"
+              onSelectionChange={setSelectedChartKey}
+            >
+              <DropdownItem key="bar">Bar</DropdownItem>
+              <DropdownItem key="line">Line</DropdownItem>
+              <DropdownItem key="pie">Pie</DropdownItem>
+            </DropdownMenu>
+          </Dropdown>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <label className="text-sm font-medium text-gray-700">Group By:</label>
+          <Dropdown>
+            <DropdownTrigger>
+              <Button className="capitalize" variant="bordered">
+                {groupBy}
+              </Button>
+            </DropdownTrigger>
+            <DropdownMenu
+              disallowEmptySelection
+              aria-label="Group By"
+              selectedKeys={selectedGroupKey}
+              selectionMode="single"
+              variant="flat"
+              onSelectionChange={setSelectedGroupKey}
+            >
+              <DropdownItem key="township">Township</DropdownItem>
+              <DropdownItem key="aidType">Aid Type</DropdownItem>
+              <DropdownItem key="date">Date</DropdownItem>
+            </DropdownMenu>
+          </Dropdown>
+        </div>
       </div>
 
       <div className="max-w-5xl mx-auto mt-6">
-        <DashboardChart distributions={distributions} chartType={chartType} />
+        <DashboardChart distributions={distributions} chartType={chartType} groupBy={groupBy} />
       </div>
 
       <div className="max-w-5xl mx-auto mt-10 overflow-x-auto">
