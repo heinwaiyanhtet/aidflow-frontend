@@ -8,7 +8,7 @@ export interface CreateDistributionInput {
   date: string;
 }
 
-const API_URL = "http://mg0sockkwksgswsskso8w44o.194.195.90.205.sslip.io/distributions"; 
+const API_URL = "http://mg0sockkwksgswsskso8w44o.194.195.90.205.sslip.io/api/distributions"; 
 
 const useCreateDistribution = () => {
   const [loading, setLoading] = useState(false);

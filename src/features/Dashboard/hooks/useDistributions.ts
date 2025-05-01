@@ -8,7 +8,7 @@ export interface Distribution {
   quantity: number;
 }
 
-const API_URL = "http://mg0sockkwksgswsskso8w44o.194.195.90.205.sslip.io/distributions";
+const API_URL = "http://mg0sockkwksgswsskso8w44o.194.195.90.205.sslip.io/api/distributions";
 
 const useDistributions = () => {
     
