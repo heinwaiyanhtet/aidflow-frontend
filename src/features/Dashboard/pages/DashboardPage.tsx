@@ -33,14 +33,14 @@ const DashboardPage = () => {
   return (
     <section className="min-h-screen bg-gray-50 px-4 py-10 mb-6">
 
-      <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <h1 className="text-2xl font-bold text-gray-800">📋 Impact Dashboard</h1>
         <Button color="primary" onClick={handleAddRecord}>
           Add New Record
         </Button>
       </div>
 
-      <div className="max-w-5xl mx-auto mt-6 flex flex-wrap justify-end items-center gap-4">
+      <div className="max-w-4xl mx-auto mt-6 flex flex-wrap justify-end items-center gap-4">
 
         <div className="flex items-center gap-2">
           <label className="text-sm font-medium text-gray-700">Chart Type:</label>
@@ -95,9 +95,6 @@ const DashboardPage = () => {
         <DashboardChart distributions={distributions} chartType={chartType} groupBy={groupBy} />
       </div>
 
-      <div className="max-w-5xl mx-auto mt-10 overflow-x-auto">
-        <DashboardTable />
-      </div>
     </section>
   );
 };
