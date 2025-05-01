@@ -43,7 +43,7 @@ const DashboardPage = () => {
       <div className="max-w-5xl mx-auto mt-6 flex flex-wrap justify-end items-center gap-4">
 
         <div className="flex items-center gap-2">
-          <label className="text-sm font-medium text-gray-700">Chart:</label>
+          <label className="text-sm font-medium text-gray-700">Chart Type:</label>
           <Dropdown>
             <DropdownTrigger>
               <Button className="capitalize" variant="bordered">
