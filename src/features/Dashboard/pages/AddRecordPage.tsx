@@ -15,7 +15,7 @@ export default function AddRecordPage() {
     township: "",
     aidType: "",
     quantity: "",
-    location: "",
+    date: "",
   });
 
   const [submitted, setSubmitted] = useState<any>(null);
@@ -33,7 +33,7 @@ export default function AddRecordPage() {
       township: formData.township,
       aidType: formData.aidType,
       quantity: parseInt(formData.quantity, 10),
-      date: new Date().toISOString().split("T")[0],
+      date: formData.date,
     };
 
     await createDistribution(payload);
@@ -42,7 +42,7 @@ export default function AddRecordPage() {
 
   // Reset form
   const handleReset = () => {
-    setFormData({ township: "", aidType: "", quantity: "", location: "" });
+    setFormData({ township: "", aidType: "", quantity: "", date: "" });
     setSubmitted(null);
   };
 
