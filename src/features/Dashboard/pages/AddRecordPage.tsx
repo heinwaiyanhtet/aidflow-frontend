@@ -57,75 +57,16 @@ export default function AddRecordPage() {
   }, [success, navigate]);
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gray-50 p-4">
-      <div className="w-full max-w-lg bg-white p-6 rounded-lg shadow-md">
+    <div className="sm:ml-80 flex sm:items-start md:items-center justify-center min-h-screen p-4 sm:w-[50%]">
 
-        {/* Single Record Form Section */}
-        <div className="border-b border-gray-200 pb-6 mb-6">
-          <h2 className="text-xl font-semibold mb-4">➤ Add Single Record</h2>
-          <Form onSubmit={handleSubmit} onReset={handleReset}>
-            <div className="mb-4 w-full">
-              <Input
-                isRequired
-                label="Township"
-                name="township"
-                placeholder="Enter Township"
-                value={formData.township}
-                onChange={handleChange}
-              />
-            </div>
+      <div className="w-full max-w-4xl space-y-8">
 
-            <div className="mb-4 w-full">
-              <Input
-                isRequired
-                label="Aid Type"
-                name="aidType"
-                placeholder="Enter Aid Type"
-                value={formData.aidType}
-                onChange={handleChange}
-              />
-            </div>
+      <p>Note: You can easily import an Excel file to add multiple records to the database at once. 
+        I've provided a sample Excel file to help you get started. </p>
 
-            <div className="mb-4 w-full">
-              <Input
-                isRequired
-                label="Quantity"
-                name="quantity"
-                type="number"
-                placeholder="Enter Quantity"
-                value={formData.quantity}
-                onChange={handleChange}
-              />
-            </div>
+      <div className="bg-white p-6 rounded-lg shadow-md">
 
-            <div className="mb-4 w-full">
-              <DatePicker label="Date" variant="bordered" />
-            </div>
-
-            <div className="flex gap-4">
-              <Button className="w-full" color="primary" type="submit" isDisabled={loading}>
-                {loading ? "Submitting..." : "Submit"}
-              </Button>
-              <Button type="reset" variant="bordered">
-                Reset
-              </Button>
-            </div>
-
-            {success && (
-              <p className="text-sm text-green-600 mt-4">✅ Record added successfully! Redirecting...</p>
-            )}
-            {error && <p className="text-sm text-red-600 mt-4">❌ Error: {error}</p>}
-            {submitted && (
-              <pre className="text-xs text-gray-600 mt-4 bg-gray-100 p-2 rounded">
-                {JSON.stringify(submitted, null, 2)}
-              </pre>
-            )}
-          </Form>
-        </div>
-
-        {/* Bulk Excel Upload Section */}
-        <div>
-          <h2 className="text-xl font-semibold mb-4">➤ Import Excel file ( multiple record )</h2>
+          <h2 className="text-xl font-semibold mb-4">➤ File</h2>
           <input
             type="file"
             accept=".xlsx, .xls"
@@ -138,17 +79,78 @@ export default function AddRecordPage() {
                        hover:file:bg-blue-100"
           />
           {uploading && <p className="text-sm text-blue-600 mt-2">Uploading...</p>}
-
-          {
-          importSuccess && (
+          {importSuccess && (
             <p className="text-sm text-green-600 mt-2">✅ Successfully imported {importSuccess} records.</p>
           )}
-
           {importError && (
             <p className="text-sm text-red-600 mt-2">❌ {importError}</p>
           )}
         </div>
+
+
+        <div className="bg-white p-6 rounded-lg shadow-md">
+          <h2 className="text-xl font-semibold mb-4">➤ Add Single Record</h2>
+          <Form onSubmit={handleSubmit} onReset={handleReset}>
+            <div className="mb-4 w-full">
+              <Input
+                isRequired
+                label="Township"
+                name="township"
+                placeholder="Enter Township"
+                value={formData.township}
+                onChange={handleChange}
+              />
+            </div>
+  
+            <div className="mb-4 w-full">
+              <Input
+                isRequired
+                label="Aid Type"
+                name="aidType"
+                placeholder="Enter Aid Type"
+                value={formData.aidType}
+                onChange={handleChange}
+              />
+            </div>
+  
+            <div className="mb-4 w-full">
+              <Input
+                isRequired
+                label="Quantity"
+                name="quantity"
+                type="number"
+                placeholder="Enter Quantity"
+                value={formData.quantity}
+                onChange={handleChange}
+              />
+            </div>
+  
+            <div className="mb-4 w-full">
+              <DatePicker label="Date" variant="bordered" />
+            </div>
+  
+            <div className="flex gap-4">
+              <Button className="w-full" color="primary" type="submit" isDisabled={loading}>
+                {loading ? "Submitting..." : "Submit"}
+              </Button>
+              <Button type="reset" variant="bordered">Reset</Button>
+            </div>
+  
+            {success && (
+              <p className="text-sm text-green-600 mt-4">✅ Record added successfully! Redirecting...</p>
+            )}
+            {error && <p className="text-sm text-red-600 mt-4">❌ Error: {error}</p>}
+            {submitted && (
+              <pre className="text-xs text-gray-600 mt-4 bg-gray-100 p-2 rounded">
+                {JSON.stringify(submitted, null, 2)}
+              </pre>
+            )}
+          </Form>
+        </div>
+  
+       
+  
       </div>
     </div>
-  );
+  );  
 }
