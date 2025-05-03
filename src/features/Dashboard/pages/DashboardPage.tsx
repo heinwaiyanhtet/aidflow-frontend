@@ -32,9 +32,7 @@ const DashboardPage = () => {
     limit: 1000,
   });
 
-  const handleAddRecord = () => {
-    navigate("/dashboard/create-record");
-  };
+
 
   return (
     <section className="md:w-3/4 sm:w-[400px] min-h-screen bg-gray-50 px-4 py-10 mb-6 sm:ml-64 lg:ml-80 lg:px-16 md:px-10 sm:px-6">
