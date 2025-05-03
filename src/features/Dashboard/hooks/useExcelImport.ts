@@ -68,7 +68,10 @@ const useExcelImport = () => {
           date: parseExcelDate(row.date || row.Date),
         }));
 
-        const res = await fetch("http://mg0sockkwksgswsskso8w44o.194.195.90.205.sslip.io/api/distributions/import", {
+        const apiUrl = import.meta.env.VITE_API_URL;
+        const API_URL = `${apiUrl}/distributions/import`;
+
+        const res = await fetch(API_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ records }),

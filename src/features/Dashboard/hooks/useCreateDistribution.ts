@@ -9,7 +9,9 @@ export interface CreateDistributionInput
     date: string;
 }
 
-const API_URL = "http://mg0sockkwksgswsskso8w44o.194.195.90.205.sslip.io/api/distributions"; 
+const apiUrl = import.meta.env.VITE_API_URL;
+const API_URL = `${apiUrl}/distributions`;
+
 
 const useCreateDistribution = () => {
 

@@ -3,6 +3,8 @@ import useCreateDistribution from "../hooks/useCreateDistribution";
 import { Button, DatePicker, Form, Input } from "@heroui/react";
 import { useNavigate } from "react-router-dom";
 import useExcelImport from "../hooks/useExcelImport";
+import { CalendarDate, parseDate } from "@internationalized/date";
+
 
 export default function AddRecordPage() {
   const navigate = useNavigate();
@@ -126,7 +128,18 @@ export default function AddRecordPage() {
             </div>
   
             <div className="mb-4 w-full">
-              <DatePicker label="Date" variant="bordered" />
+            <DatePicker
+  label="Date"
+  variant="bordered"
+  value={formData.date ? parseDate(formData.date) : null}
+  onChange={(calendarDate: CalendarDate | null) => {
+    setFormData((prev) => ({
+      ...prev,
+      date: calendarDate ? calendarDate.toString() : "",  // "2025-05-01"
+    }));
+  }}
+/>
+
             </div>
   
             <div className="flex gap-4">
