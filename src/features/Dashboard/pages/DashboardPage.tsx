@@ -16,7 +16,6 @@ type ChartType = "bar" | "line" | "pie";
 type GroupBy = "township" | "aidType" | "date";
 
 const DashboardPage = () => {
-  const navigate = useNavigate();
 
   // Chart state
   const [selectedChartKey, setSelectedChartKey] = useState<Selection>(new Set(["bar"]));
