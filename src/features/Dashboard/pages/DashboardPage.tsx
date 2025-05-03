@@ -39,13 +39,16 @@ const DashboardPage = () => {
   return (
     <section className="md:w-3/4 sm:w-[400px] min-h-screen bg-gray-50 px-4 py-10 mb-6 sm:ml-64 lg:ml-80 lg:px-16 md:px-10 sm:px-6">
       {/* Page Header */}
-      <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <h1 className="text-2xl font-bold text-gray-800">📋 Impact Dashboard</h1>
-        <Button color="primary" onClick={handleAddRecord}>
-          Add New Record
-        </Button>
-      </div>
+      
+      <p>
 
+        Note: The data can be grouped by quantity per township, quantity per aid type, or quantity per date.
+        It can be visualized using a bar chart, line chart, or pie chart.     
+       
+
+      </p>
+     
+      
       {/* Controls */}
       <div className="max-w-4xl mx-auto mt-6 flex flex-wrap justify-end items-center gap-4">
         {/* Chart Type Selector */}
