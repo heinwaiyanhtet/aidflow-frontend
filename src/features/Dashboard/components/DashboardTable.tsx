@@ -6,9 +6,7 @@ import {
   TableRow,
   TableCell,
   Pagination,
-  Input,
-  Select,
-  SelectItem,
+  Input
 } from "@heroui/react";
 import { useState } from "react";
 import useDistributions from "../hooks/useDistributions";
