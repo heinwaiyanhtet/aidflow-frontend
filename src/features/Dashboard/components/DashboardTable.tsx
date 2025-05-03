@@ -71,52 +71,52 @@ const DashboardTable = () => {
         <>
           <Table aria-label="Aid Distribution Table" className="w-full">
           <TableHeader>
-  <TableColumn>No</TableColumn>
+              <TableColumn>No</TableColumn>
 
-  <TableColumn>
-    <div onClick={() => handleSort("township")} className="inline-flex items-center gap-1 cursor-pointer">
-      Township
-      {sortBy === "township" ? (
-        order === "asc" ? <FaSortUp /> : <FaSortDown />
-      ) : (
-        <FaSort className="text-gray-400" />
-      )}
-    </div>
-  </TableColumn>
+              <TableColumn>
+                <div onClick={() => handleSort("township")} className="inline-flex items-center gap-1 cursor-pointer">
+                  Township
+                  {sortBy === "township" ? (
+                    order === "asc" ? <FaSortUp /> : <FaSortDown />
+                  ) : (
+                    <FaSort className="text-gray-400" />
+                  )}
+                </div>
+              </TableColumn>
 
-  <TableColumn>
-    <div onClick={() => handleSort("aidType")} className="inline-flex items-center gap-1 cursor-pointer">
-      Aid Type
-      {sortBy === "aidType" ? (
-        order === "asc" ? <FaSortUp /> : <FaSortDown />
-      ) : (
-        <FaSort className="text-gray-400" />
-      )}
-    </div>
-  </TableColumn>
+            <TableColumn>
+              <div onClick={() => handleSort("aidType")} className="inline-flex items-center gap-1 cursor-pointer">
+                Aid Type
+                {sortBy === "aidType" ? (
+                  order === "asc" ? <FaSortUp /> : <FaSortDown />
+                ) : (
+                  <FaSort className="text-gray-400" />
+                )}
+              </div>
+            </TableColumn>
 
-  <TableColumn>
-    <div onClick={() => handleSort("quantity")} className="inline-flex items-center gap-1 cursor-pointer">
-      Quantity
-      {sortBy === "quantity" ? (
-        order === "asc" ? <FaSortUp /> : <FaSortDown />
-      ) : (
-        <FaSort className="text-gray-400" />
-      )}
-    </div>
-  </TableColumn>
+            <TableColumn>
+              <div onClick={() => handleSort("quantity")} className="inline-flex items-center gap-1 cursor-pointer">
+                Quantity
+                {sortBy === "quantity" ? (
+                  order === "asc" ? <FaSortUp /> : <FaSortDown />
+                ) : (
+                  <FaSort className="text-gray-400" />
+                )}
+              </div>
+            </TableColumn>
 
-  <TableColumn>
-    <div onClick={() => handleSort("date")} className="inline-flex items-center gap-1 cursor-pointer">
-      Created at
-      {sortBy === "date" ? (
-        order === "asc" ? <FaSortUp /> : <FaSortDown />
-      ) : (
-        <FaSort className="text-gray-400" />
-      )}
-    </div>
-  </TableColumn>
-</TableHeader>
+          <TableColumn>
+            <div onClick={() => handleSort("date")} className="inline-flex items-center gap-1 cursor-pointer">
+              Created at
+              {sortBy === "date" ? (
+                order === "asc" ? <FaSortUp /> : <FaSortDown />
+              ) : (
+                <FaSort className="text-gray-400" />
+              )}
+            </div>
+          </TableColumn>
+      </TableHeader>
 
             <TableBody>
               {distributions.map((dist, index) => (

@@ -23,7 +23,9 @@ const DashboardOverview = () => {
         <div className="flex justify-center items-center gap-4 mr-2 ">
        
            <div className="justify-self-end flex items-center gap-4 "> 
+
             <Button className="bg-gray-800 text-zinc-50" >
+              
               <HiMiniPlus className="size-5" />
                   Add Post
             </Button>

@@ -44,11 +44,10 @@ const DashboardChart: React.FC<DashboardChartProps> = ({
   chartType,
   groupBy,
 }) => {
-  // Grouping Logic (dynamic)
+
   const groupedTotals = distributions.reduce((acc: Record<string, number>, curr) => {
     let key = curr[groupBy];
   
-    // Format the key if grouping by date
     if (groupBy === "date") {
       key = new Date(key).toLocaleDateString("en-GB", {
         year: "numeric",
