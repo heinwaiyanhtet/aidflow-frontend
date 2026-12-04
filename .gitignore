@@ -28,3 +28,9 @@ pnpm-lock.yaml
 yarn.lock
 package-lock.json
 bun.lockb
+
+# Playwright output
+/playwright-report/
+/test-results/
+/blob-report/
+/.playwright/

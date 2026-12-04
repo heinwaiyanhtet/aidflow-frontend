@@ -1,4 +1,3 @@
-import React from "react";
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -7,11 +6,11 @@ import {
   BarElement,
   LineElement,
   PointElement,
-  Title,
   Tooltip,
   Legend,
 } from "chart.js";
 import { Bar, Line, Pie } from "react-chartjs-2";
+import type { Distribution } from "../hooks/useDistributions";
 
 ChartJS.register(
   CategoryScale,
@@ -20,90 +19,140 @@ ChartJS.register(
   BarElement,
   LineElement,
   PointElement,
-  Title,
   Tooltip,
-  Legend
+  Legend,
 );
+export type ChartType = "bar" | "line" | "pie";
+export type GroupBy = "township" | "aidType" | "date";
 
-interface Distribution {
-  id: number;
-  township: string;
-  aidType: string;
-  quantity: number;
-  date: string; // assume format like "2025-05-01"
-}
-
-interface DashboardChartProps {
-  distributions: Distribution[];
-  chartType: "bar" | "line" | "pie";
-  groupBy: "township" | "aidType" | "date";
-}
-
-const DashboardChart: React.FC<DashboardChartProps> = ({
+export default function DashboardChart({
   distributions,
   chartType,
   groupBy,
-}) => {
-
-  const groupedTotals = distributions.reduce((acc: Record<string, number>, curr) => {
-    let key = curr[groupBy];
-  
-    if (groupBy === "date") {
-      key = new Date(key).toLocaleDateString("en-GB", {
-        year: "numeric",
-        month: "short",
-        day: "numeric",
-      }); 
-    }
-  
-    acc[key] = (acc[key] || 0) + curr.quantity;
-    return acc;
-  }, {});
-  
-
-  const labels = Object.keys(groupedTotals);
-  const dataValues = Object.values(groupedTotals);
-
-  const chartData = {
-    labels,
-    datasets: [
-      {
-        label: `Total Quantity by ${groupBy.charAt(0).toUpperCase() + groupBy.slice(1)}`,
-        data: dataValues,
-        backgroundColor: [
-          "rgba(54, 162, 235, 0.6)",
-          "rgba(255, 99, 132, 0.6)",
-          "rgba(255, 206, 86, 0.6)",
-          "rgba(75, 192, 192, 0.6)",
-          "rgba(153, 102, 255, 0.6)",
-          "rgba(255, 159, 64, 0.6)",
-        ],
-        borderColor: "rgba(54, 162, 235, 1)",
-        borderWidth: 1,
-        fill: false,
-      },
-    ],
-  };
-
-  const options = {
+}: {
+  distributions: Distribution[];
+  chartType: ChartType;
+  groupBy: GroupBy;
+}) {
+  const grouped = distributions.reduce((totals, record) => {
+    const key = groupBy === "date" ? record.date.slice(0, 10) : record[groupBy];
+    totals.set(key, (totals.get(key) || 0) + record.quantity);
+    return totals;
+  }, new Map<string, number>());
+  const entries = [...grouped.entries()];
+  if (groupBy === "date") entries.sort(([a], [b]) => a.localeCompare(b));
+  const labels = entries.map(([label]) =>
+    groupBy === "date"
+      ? new Intl.DateTimeFormat("en-GB", {
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+          timeZone: "UTC",
+        }).format(new Date(label))
+      : label,
+  );
+  const values = entries.map(([, value]) => value);
+  const common = {
     responsive: true,
+    maintainAspectRatio: false,
     plugins: {
-      legend: { position: "top" as const },
-      title: {
-        display: true,
-        text: `Aid Distribution Overview (Grouped by ${groupBy})`,
+      legend: {
+        display: chartType === "pie",
+        position: "bottom" as const,
+        labels: {
+          color: "#5f7086",
+          usePointStyle: true,
+          boxWidth: 6,
+          padding: 18,
+          font: { size: 10 },
+        },
       },
     },
   };
-
+  const scales = {
+    x: {
+      grid: { display: false },
+      border: { display: false },
+      ticks: { color: "#5f7086", font: { size: 10 }, maxRotation: 30 },
+    },
+    y: {
+      beginAtZero: true,
+      border: { display: false },
+      grid: { color: "#edf1f7" },
+      ticks: { color: "#5f7086", precision: 0, font: { size: 10 } },
+    },
+  };
+  const accessible = {
+    role: "img",
+    "aria-label": `Recorded quantities by ${groupBy === "aidType" ? "aid type" : groupBy}. ${entries.map(([, value], index) => `${labels[index]}: ${value}`).join(". ")}`,
+  };
+  const data = {
+    labels,
+    datasets: [{ label: "Recorded quantity", data: values }],
+  };
   return (
-    <div className="mt-8 bg-white p-4 rounded shadow-md">
-      <h2 className="text-lg font-semibold mb-4">📊 Distribution by {groupBy}</h2>
-      {chartType === "bar" && <Bar data={chartData} options={options} />}
-      {chartType === "line" && <Line data={chartData} options={options} />}
-      {chartType === "pie" && <Pie data={chartData} options={options} />}
+    <div className="chart-frame">
+      {chartType === "bar" && (
+        <Bar
+          {...accessible}
+          options={{ ...common, scales }}
+          data={{
+            labels,
+            datasets: [
+              {
+                ...data.datasets[0],
+                backgroundColor: "#638ff0",
+                borderRadius: 5,
+                maxBarThickness: 38,
+              },
+            ],
+          }}
+        />
+      )}
+      {chartType === "line" && (
+        <Line
+          {...accessible}
+          options={{ ...common, scales }}
+          data={{
+            labels,
+            datasets: [
+              {
+                ...data.datasets[0],
+                borderColor: "#4d7ee6",
+                backgroundColor: "#4d7ee6",
+                borderWidth: 2.5,
+                pointRadius: 3,
+                pointHoverRadius: 5,
+                tension: 0.3,
+              },
+            ],
+          }}
+        />
+      )}
+      {chartType === "pie" && (
+        <Pie
+          {...accessible}
+          options={common}
+          data={{
+            labels,
+            datasets: [
+              {
+                ...data.datasets[0],
+                backgroundColor: [
+                  "#638ff0",
+                  "#7ec9bd",
+                  "#aa94e7",
+                  "#efbd7c",
+                  "#91b6e6",
+                  "#e8a4ba",
+                ],
+                borderWidth: 3,
+                borderColor: "#fff",
+              },
+            ],
+          }}
+        />
+      )}
     </div>
   );
-};
-
-export default DashboardChart;
+}
